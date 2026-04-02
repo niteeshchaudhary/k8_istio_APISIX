@@ -1,0 +1,16 @@
+apiVersion: apisix.apache.org/v2
+kind: ApisixRoute
+metadata:
+  name: auth-routes
+  namespace: apisix
+spec:
+  http:
+    - name: api-auth
+      match:
+        paths:
+          - /api/auth/register
+          - /api/auth/login
+      backends:
+        - serviceName: backend
+          serviceNamespace: backend
+          servicePort: 8093

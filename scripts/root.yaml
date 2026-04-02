@@ -8,7 +8,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: 'https://github.com/niteeshchaudhary/k8_istio_krakend.git'
+    repoURL: 'https://github.com/niteeshchaudhary/k8_istio_APISIX.git'
     targetRevision: HEAD
     path: k8s/argocd
   destination:
@@ -32,5 +32,5 @@ metadata:
     argocd.argoproj.io/secret-type: repository
 stringData:
   type: git
-  url: https://github.com/niteeshchaudhary/k8_istio_krakend.git
+  url: https://github.com/niteeshchaudhary/k8_istio_APISIX.git
   insecure: "true"  # This disables the TLS/x509 certificate check

@@ -1,0 +1,20 @@
+apiVersion: apisix.apache.org/v2
+kind: ApisixRoute
+metadata:
+  name: frontend-routes
+  namespace: apisix
+spec:
+  http:
+    - name: frontend
+      match:
+        paths:
+          - /frontend
+      plugins:
+        - name: proxy-rewrite
+          enable: true
+          config:
+            uri: "/"
+      backends:
+        - serviceName: frontend
+          serviceNamespace: frontend
+          servicePort: 80

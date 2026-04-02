@@ -1,0 +1,22 @@
+apiVersion: apisix.apache.org/v2
+kind: ApisixRoute
+metadata:
+  name: jwt-routes
+  namespace: apisix
+spec:
+  http:
+    - name: api-debates-votes-reactions-sessions
+      match:
+        paths:
+          - /api/debates/*
+          - /api/debates
+          - /api/votes/*
+          - /api/reactions/*
+          - /api/sessions/*
+      plugins:
+        - name: jwt-auth
+          enable: true
+      backends:
+        - serviceName: backend
+          serviceNamespace: backend
+          servicePort: 8093

@@ -1,20 +1,22 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: krakend-gateway
+  name: apisix-routes
   namespace: argocd
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   project: default
   source:
-    repoURL: 'https://github.com/niteeshchaudhary/k8_istio_krakend.git'
+    repoURL: 'https://github.com/niteeshchaudhary/k8_istio_apache.git'
     targetRevision: HEAD
-    path: k8s/overlays/dev/infra/krakend
+    path: k8s/overlays/dev/infra/apisix
   destination:
     server: 'https://kubernetes.default.svc'
-    namespace: krakend
+    namespace: apisix
   syncPolicy:
     automated:
       prune: true
       selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

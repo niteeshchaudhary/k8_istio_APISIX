@@ -1,10 +1,11 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
+namespace: apisix
 resources:
   - namespace.yaml
-  - deployment.yaml
-  - service.yaml
-  - configmap.yaml
+  - consumer.yaml
+  - routes-auth.yaml
+  - routes-jwt.yaml
+  - routes-frontend.yaml
   - virtualservice.yaml
   - virtualservice127.yaml
-

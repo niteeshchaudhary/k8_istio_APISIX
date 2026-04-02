@@ -6,7 +6,8 @@ resources:
   - infra/istio-gateway.yaml
   - infra/istio-gateway-v127.yaml
   - infra/nginx-ingress.yaml
-  - infra/krakend.yaml
+  - infra/apisix.yaml
+  - infra/apisix-routes.yaml
   - infra/kiali-infra.yaml
   - infra/cnpg.yaml
   - infra/monitoring.yaml

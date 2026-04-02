@@ -1,6 +1,0 @@
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: krakend
-  labels:
-    istio.io/rev: 1-25-0

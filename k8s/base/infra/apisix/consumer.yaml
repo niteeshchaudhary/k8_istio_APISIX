@@ -1,0 +1,21 @@
+apiVersion: apisix.apache.org/v2
+kind: ApisixConsumer
+metadata:
+  name: debateapp-consumer
+  namespace: apisix
+spec:
+  authParameter:
+    jwtAuth:
+      value:
+        key: "debounce-user"
+        algorithm: "RS256"
+        public_key: |
+          -----BEGIN PUBLIC KEY-----
+          MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnVXIU84Wu/XBaiR9CQ48
+          opFIfpsM9iHASzyc8+n7Um5m8gn57aXiCjiYL7eILh29Cr2PGOr9wGtV76BbJqdi
+          dvULa9aiRbAbJ9niedj8kZN8ie4yoryPsYl+rTGKHvkIl1ZADEykgqlexasePXaz
+          74/eQwoqjVUG37K2qg9IhG7Rrq9ogvuxXQN0MQLUQ85uVKgrSR0jnLquyy3U5Prt
+          lfvNRucDGK5Li0fnmpp+uY+7jJ7TMTJw/I+X7uj6w/PyOv1XtYyzw9T7I+M2kZkt
+          bRM9FS3fIZYH/vCzT7j4NevHB+C5ab/XVwCEfMlWlCwQYL2asu2XqdEyi6dKbq5W
+          oQIDAQAB
+          -----END PUBLIC KEY-----

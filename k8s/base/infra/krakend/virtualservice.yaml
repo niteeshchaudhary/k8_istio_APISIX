@@ -1,0 +1,19 @@
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  name: krakend
+  namespace: krakend
+spec:
+  gateways:
+    - istio-system/main-gateway
+  hosts:
+    - "*"
+  http:
+    - match:
+        - uri:
+            prefix: /
+      route:
+      - destination:
+          host: krakend-svc
+          port:
+            number: 80
